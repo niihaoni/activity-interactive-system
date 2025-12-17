@@ -1,0 +1,118 @@
+.container {
+  padding: 20rpx;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.page-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin: 30rpx 0 40rpx;
+}
+
+.program-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+.program-card {
+  background: white;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.program-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.program-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+}
+
+.current-score {
+  display: flex;
+  align-items: baseline;
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  padding: 12rpx 24rpx;
+  border-radius: 50rpx;
+}
+
+.score-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.score-label {
+  font-size: 24rpx;
+  color: white;
+  margin-left: 4rpx;
+}
+
+.voters-info {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 30rpx;
+}
+
+.score-selector {
+  margin-bottom: 30rpx;
+}
+
+.score-label-text {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.stars {
+  display: flex;
+  gap: 8rpx;
+  margin-bottom: 16rpx;
+}
+
+.star {
+  font-size: 48rpx;
+  opacity: 0.3;
+  transition: all 0.2s ease;
+}
+
+.star.active {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.score-display {
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #38ef7d;
+  margin-top: 10rpx;
+}
+
+.btn-submit {
+  width: 100%;
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  color: white;
+  border: none;
+  border-radius: 50rpx;
+  padding: 24rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  box-shadow: 0 8rpx 16rpx rgba(56, 239, 125, 0.3);
+}
+
+.btn-submit[disabled] {
+  background: #ccc;
+  box-shadow: none;
+}

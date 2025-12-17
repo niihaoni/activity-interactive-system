@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>活动实时互动大屏</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .header p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+            max-width: 1920px;
+            margin: 0 auto;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .barrage-wall {
+            grid-column: 1 / -1;
+        }
+
+        .panel-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 15px;
+        }
+
+        .icon {
+            font-size: 32px;
+        }
+
+        .barrage-list {
+            height: 300px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .barrage-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            animation: slideInLeft 0.5s ease-out;
+            border-left: 4px solid #667eea;
+        }
+
+        .barrage-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .barrage-content {
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .vote-chart {
+            padding: 20px 0;
+        }
+
+        .vote-item h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .vote-option {
+            margin-bottom: 20px;
+        }
+
+        .option-label {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .option-bar {
+            background: rgba(255, 255, 255, 0.2);
+            height: 40px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .option-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            font-weight: bold;
+            transition: width 0.5s ease;
+            animation: fillBar 1s ease-out;
+        }
+
+        .score-ranking {
+            padding: 10px 0;
+        }
+
+        .ranking-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .ranking-item:hover {
+            transform: translateX(10px);
+        }
+
+        .rank-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .rank-1 {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .rank-2 {
+            background: linear-gradient(135deg, #C0C0C0, #A8A8A8);
+        }
+
+        .rank-3 {
+            background: linear-gradient(135deg, #CD7F32, #B8860B);
+        }
+
+        .rank-other {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .program-info {
+            flex: 1;
+        }
+
+        .program-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .program-voters {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        .program-score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #38ef7d;
+            text-shadow: 0 2px 10px rgba(56, 239, 125, 0.5);
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fillBar {
+            from {
+                width: 0;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎉 活动实时互动大屏</h1>
+        <p>实时数据 · 精彩呈现</p>
+    </div>
+
+    <div class="main-content">
+        <div class="panel barrage-wall">
+            <div class="panel-title">
+                <span class="icon">💬</span>
+                <span>弹幕墙</span>
+                <span style="font-size: 16px; color: rgba(255,255,255,0.7); margin-left: auto;">实时更新</span>
+            </div>
+            <div class="barrage-list" id="barrageList"></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">
+                <span class="icon">📊</span>
+                <span>投票结果</span>
+            </div>
+            <div class="vote-chart" id="voteChart"></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">
+                <span class="icon">🏆</span>
+                <span>得分排行榜</span>
+            </div>
+            <div class="score-ranking">
+                <div class="ranking-list" id="rankingList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let barrages = [
+            { id: 1, userId: 'user_001', content: '这个活动太精彩了！', time: '14:30:25' },
+            { id: 2, userId: 'user_002', content: '节目C的表演真是太棒了！', time: '14:31:10' },
+            { id: 3, userId: 'user_003', content: '请问下一个节目是什么？', time: '14:32:05' },
+            { id: 4, userId: 'user_004', content: '音响效果非常好！', time: '14:33:20' },
+            { id: 5, userId: 'user_005', content: '期待后面的节目', time: '14:34:15' }
+        ];
+
+        let votes = [
+            { title: '您最喜欢哪个节目？', options: ['节目A', '节目B', '节目C', '节目D'], votes: [45, 32, 58, 25] }
+        ];
+
+        let scores = [
+            { id: 1, name: '节目C - 小品表演', score: 9.5, voters: 142 },
+            { id: 2, name: '节目A - 舞蹈表演', score: 9.2, voters: 128 },
+            { id: 3, name: '节目B - 歌曲演唱', score: 8.8, voters: 115 },
+            { id: 4, name: '节目D - 乐器演奏', score: 8.6, voters: 98 }
+        ];
+
+        function renderBarrages() {
+            const container = document.getElementById('barrageList');
+            container.innerHTML = barrages.map(item => `
+                <div class="barrage-item">
+                    <div class="barrage-header">
+                        <span>👤 用户${item.userId.slice(-6)}</span>
+                        <span>${item.time}</span>
+                    </div>
+                    <div class="barrage-content">${item.content}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderVotes() {
+            const container = document.getElementById('voteChart');
+            const vote = votes[0];
+            const total = vote.votes.reduce((sum, v) => sum + v, 0);
+            
+            container.innerHTML = `
+                <div class="vote-item">
+                    <h3>${vote.title}</h3>
+                    ${vote.options.map((option, index) => {
+                        const percent = (vote.votes[index] / total * 100).toFixed(1);
+                        return `
+                            <div class="vote-option">
+                                <div class="option-label">${option}</div>
+                                <div class="option-bar">
+                                    <div class="option-fill" style="width: ${percent}%">
+                                        ${vote.votes[index]}票 (${percent}%)
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderRanking() {
+            const container = document.getElementById('rankingList');
+            container.innerHTML = scores.map((item, index) => {
+                const rankClass = index === 0 ? 'rank-1' : index === 1 ? 'rank-2' : index === 2 ? 'rank-3' : 'rank-other';
+                return `
+                    <div class="ranking-item">
+                        <div class="rank-number ${rankClass}">${index + 1}</div>
+                        <div class="program-info">
+                            <div class="program-name">${item.name}</div>
+                            <div class="program-voters">${item.voters}人评分</div>
+                        </div>
+                        <div class="program-score">${item.score}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function simulateUpdate() {
+            if (Math.random() > 0.7) {
+                const comments = ['太精彩了！', '非常棒！', '继续加油！', '期待下一个节目', '现场气氛真好', '主持人很专业', '灯光效果赞', '音乐很动听'];
+                const newBarrage = {
+                    id: Date.now(),
+                    userId: 'user_' + Math.random().toString(36).substr(2, 6),
+                    content: comments[Math.floor(Math.random() * comments.length)],
+                    time: new Date().toLocaleTimeString()
+                };
+                barrages.unshift(newBarrage);
+                if (barrages.length > 20) barrages.pop();
+                renderBarrages();
+            }
+
+            if (Math.random() > 0.8) {
+                const randomIndex = Math.floor(Math.random() * votes[0].votes.length);
+                votes[0].votes[randomIndex] += Math.floor(Math.random() * 3) + 1;
+                renderVotes();
+            }
+
+            if (Math.random() > 0.85) {
+                const randomIndex = Math.floor(Math.random() * scores.length);
+                const newScore = Math.random() * 2 + 8;
+                const program = scores[randomIndex];
+                const totalScore = program.score * program.voters + newScore;
+                program.voters++;
+                program.score = Math.round((totalScore / program.voters) * 10) / 10;
+                scores.sort((a, b) => b.score - a.score);
+                renderRanking();
+            }
+        }
+
+        renderBarrages();
+        renderVotes();
+        renderRanking();
+
+        setInterval(simulateUpdate, 2000);
+    </script>
+</body>
+</html>

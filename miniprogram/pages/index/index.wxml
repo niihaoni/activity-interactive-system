@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="header">
+    <view class="title">🎉 活动互动系统</view>
+    <view class="subtitle">实时互动 · 精彩无限</view>
+  </view>
+
+  <view class="function-grid">
+    <view class="function-card" bindtap="goToBarrage">
+      <view class="icon">💬</view>
+      <view class="func-title">弹幕提问</view>
+      <view class="func-desc">发送弹幕，实时互动</view>
+    </view>
+
+    <view class="function-card" bindtap="goToVote">
+      <view class="icon">📊</view>
+      <view class="func-title">参与投票</view>
+      <view class="func-desc">投出您的宝贵一票</view>
+    </view>
+
+    <view class="function-card" bindtap="goToScore">
+      <view class="icon">🏆</view>
+      <view class="func-title">节目评分</view>
+      <view class="func-desc">为您喜爱的节目打分</view>
+    </view>
+  </view>
+
+  <view class="footer">
+    <text>© 2025 活动互动系统</text>
+  </view>
+</view>

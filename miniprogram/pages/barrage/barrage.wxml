@@ -1,0 +1,36 @@
+<view class="container">
+  <view class="barrage-input-area">
+    <view class="input-wrapper">
+      <textarea 
+        class="barrage-input" 
+        placeholder="输入您的问题或评论..." 
+        value="{{barrageContent}}"
+        bindinput="onInput"
+        maxlength="200"
+        auto-height
+      />
+      <view class="char-count">{{barrageContent.length}}/200</view>
+    </view>
+    <button class="btn-send" bindtap="sendBarrage" disabled="{{!barrageContent}}">
+      发送弹幕 🚀
+    </button>
+  </view>
+
+  <view class="barrage-list-title">
+    <text>💬 弹幕列表</text>
+    <text class="refresh-btn" bindtap="refreshBarrages">🔄 刷新</text>
+  </view>
+
+  <view class="barrage-list">
+    <view class="barrage-item" wx:for="{{barrages}}" wx:key="id">
+      <view class="barrage-header">
+        <text class="user-id">👤 用户{{item.userId.slice(-6)}}</text>
+        <text class="time">{{item.time}}</text>
+      </view>
+      <view class="barrage-content">{{item.content}}</view>
+    </view>
+    <view class="empty-tip" wx:if="{{barrages.length === 0}}">
+      暂无弹幕，快来发送第一条吧！
+    </view>
+  </view>
+</view>

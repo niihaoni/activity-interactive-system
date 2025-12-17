@@ -1,0 +1,110 @@
+/* /usr/local/app/workspace/plan_b673cfd4df6970313cd4ff989a2f2caf/one_stage_1765951706/miniprogram/pages/index/index.wxss */
+.container {
+  padding: 0;
+  background-color: #f5f5f5;
+}
+
+.header {
+  width: 100%;
+  padding: 80rpx 40rpx 60rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  text-align: center;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  border-bottom-left-radius: 40rpx;
+  border-bottom-right-radius: 40rpx;
+  margin-bottom: 40rpx;
+}
+
+.header .title {
+  font-size: 56rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+  letter-spacing: 2rpx;
+}
+
+.header .subtitle {
+  font-size: 32rpx;
+  opacity: 0.9;
+}
+
+.function-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300rpx, 1fr));
+  gap: 30rpx;
+  padding: 0 40rpx;
+}
+
+.function-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  text-align: center;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280rpx;
+}
+
+.function-card:active {
+  transform: translateY(4rpx);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.function-card .icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+  line-height: 1;
+  color: #667eea; /* 主题色 */
+}
+
+.function-card:nth-child(2) .icon {
+  color: #f5576c; /* 投票图标颜色 */
+}
+
+.function-card:nth-child(3) .icon {
+  color: #38ef7d; /* 评分图标颜色 */
+}
+
+.function-card .func-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.function-card .func-desc {
+  font-size: 26rpx;
+  color: #888;
+  line-height: 1.4;
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.function-card {
+  animation: fadeIn 0.5s ease-out forwards;
+  opacity: 0; /* 初始隐藏 */
+}
+
+.function-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.function-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.function-card:nth-child(3) {
+  animation-delay: 0.3s;
+}

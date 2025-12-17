@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="page-title">🏆 节目评分</view>
+  
+  <view class="program-list">
+    <view class="program-card" wx:for="{{programs}}" wx:key="id">
+      <view class="program-header">
+        <view class="program-name">{{item.name}}</view>
+        <view class="current-score">
+          <text class="score-value">{{item.score}}</text>
+          <text class="score-label">分</text>
+        </view>
+      </view>
+      
+      <view class="voters-info">已有 {{item.voters}} 人评分</view>
+      
+      <view class="score-selector">
+        <view class="score-label-text">您的评分：</view>
+        <view class="stars">
+          <view 
+            class="star {{selectedScores[item.id] >= index + 1 ? 'active' : ''}}"
+            wx:for="{{[1,2,3,4,5,6,7,8,9,10]}}"
+            wx:for-item="star"
+            wx:for-index="index"
+            wx:key="index"
+            bindtap="selectScore"
+            data-program-id="{{item.id}}"
+            data-score="{{index + 1}}"
+          >
+            ⭐
+          </view>
+        </view>
+        <view class="score-display" wx:if="{{selectedScores[item.id]}}">
+          {{selectedScores[item.id]}} 分
+        </view>
+      </view>
+
+      <button 
+        class="btn-submit" 
+        bindtap="submitScore" 
+        data-program-id="{{item.id}}"
+        disabled="{{!selectedScores[item.id]}}"
+      >
+        提交评分
+      </button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,106 @@
+.container {
+  padding: 20rpx;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.page-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin: 30rpx 0 40rpx;
+}
+
+.vote-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+.vote-card {
+  background: white;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.vote-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30rpx;
+  line-height: 1.5;
+}
+
+.options-list {
+  margin-bottom: 30rpx;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+}
+
+.option-item.selected {
+  background: #e8f0fe;
+  border-color: #667eea;
+}
+
+.option-radio {
+  width: 40rpx;
+  height: 40rpx;
+  border: 3rpx solid #ddd;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.option-item.selected .option-radio {
+  border-color: #667eea;
+}
+
+.radio-inner {
+  width: 24rpx;
+  height: 24rpx;
+  background: #667eea;
+  border-radius: 50%;
+}
+
+.option-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.vote-count {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 20rpx;
+}
+
+.btn-submit {
+  width: 100%;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  border: none;
+  border-radius: 50rpx;
+  padding: 24rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  box-shadow: 0 8rpx 16rpx rgba(245, 87, 108, 0.3);
+}
+
+.btn-submit[disabled] {
+  background: #ccc;
+  box-shadow: none;
+}

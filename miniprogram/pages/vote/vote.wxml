@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="page-title">📊 参与投票</view>
+  
+  <view class="vote-list">
+    <view class="vote-card" wx:for="{{votes}}" wx:key="id">
+      <view class="vote-title">{{item.title}}</view>
+      
+      <view class="options-list">
+        <view 
+          class="option-item {{selectedOptions[item.id] === index ? 'selected' : ''}}"
+          wx:for="{{item.options}}" 
+          wx:for-item="option"
+          wx:for-index="index"
+          wx:key="index"
+          bindtap="selectOption"
+          data-vote-id="{{item.id}}"
+          data-option-index="{{index}}"
+        >
+          <view class="option-radio">
+            <view class="radio-inner" wx:if="{{selectedOptions[item.id] === index}}"></view>
+          </view>
+          <text class="option-text">{{option}}</text>
+          <text class="vote-count">{{item.votes[index]}}票</text>
+        </view>
+      </view>
+
+      <button 
+        class="btn-submit" 
+        bindtap="submitVote" 
+        data-vote-id="{{item.id}}"
+        disabled="{{selectedOptions[item.id] === undefined}}"
+      >
+        提交投票
+      </button>
+    </view>
+  </view>
+</view>

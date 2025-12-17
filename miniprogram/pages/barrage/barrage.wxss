@@ -1,0 +1,124 @@
+.container {
+  padding: 20rpx;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.barrage-input-area {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.input-wrapper {
+  position: relative;
+  margin-bottom: 20rpx;
+}
+
+.barrage-input {
+  width: 100%;
+  min-height: 150rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  border: 2rpx solid #e9ecef;
+  box-sizing: border-box;
+}
+
+.char-count {
+  position: absolute;
+  right: 20rpx;
+  bottom: 10rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.btn-send {
+  width: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 50rpx;
+  padding: 24rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  box-shadow: 0 8rpx 16rpx rgba(102, 126, 234, 0.3);
+}
+
+.btn-send[disabled] {
+  background: #ccc;
+  box-shadow: none;
+}
+
+.barrage-list-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 10rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.refresh-btn {
+  font-size: 28rpx;
+  color: #667eea;
+  font-weight: normal;
+}
+
+.barrage-list {
+  background: white;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.barrage-item {
+  padding: 24rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  animation: slideIn 0.3s ease-out;
+}
+
+.barrage-item:last-child {
+  border-bottom: none;
+}
+
+.barrage-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.user-id {
+  color: #667eea;
+  font-weight: bold;
+}
+
+.barrage-content {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+}
+
+.empty-tip {
+  text-align: center;
+  padding: 80rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

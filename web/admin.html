@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>评委/演讲者管理后台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .stat-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .panel-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .question-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .question-item {
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #999;
+        }
+
+        .question-content {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .question-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 6px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .btn-success {
+            background: #38ef7d;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #2dd46d;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            background: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .data-table td {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .badge-hot {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .badge-new {
+            background: #38ef7d;
+            color: white;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5568d3;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 评委/演讲者管理后台</h1>
+        <p>实时数据监控与问题管理</p>
+    </div>
+
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">💬</div>
+                <div class="stat-value" id="totalBarrages">0</div>
+                <div class="stat-label">弹幕总数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-value" id="totalVotes">0</div>
+                <div class="stat-label">投票总数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-value" id="totalScores">0</div>
+                <div class="stat-label">评分总数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-value" id="onlineUsers">0</div>
+                <div class="stat-label">在线用户</div>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <div class="panel">
+                <div class="panel-title">
+                    <span>🔥</span>
+                    <span>精选问题</span>
+                </div>
+                <div class="question-list" id="questionList"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title">
+                    <span>📈</span>
+                    <span>投票详细数据</span>
+                </div>
+                <table class="data-table" id="voteTable">
+                    <thead>
+                        <tr>
+                            <th>选项</th>
+                            <th>票数</th>
+                            <th>占比</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="panel" style="grid-column: 1 / -1;">
+                <div class="panel-title">
+                    <span>🏆</span>
+                    <span>节目评分详情</span>
+                </div>
+                <table class="data-table" id="scoreTable">
+                    <thead>
+                        <tr>
+                            <th>排名</th>
+                            <th>节目名称</th>
+                            <th>平均分</th>
+                            <th>评分人数</th>
+                            <th>评分分布</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { id: 1, userId: 'user_001', content: '请问下一个节目的表演时间是多久？', time: '14:30:25', isHot: true },
+            { id: 2, userId: 'user_002', content: '这次活动的主题是什么？能详细介绍一下吗？', time: '14:31:10', isNew: true },
+            { id: 3, userId: 'user_003', content: '节目C的演员是专业团队吗？', time: '14:32:05', isHot: true },
+            { id: 4, userId: 'user_004', content: '活动结束后会有互动环节吗？', time: '14:33:20', isNew: true },
+            { id: 5, userId: 'user_005', content: '请问如何参与抽奖活动？', time: '14:34:15', isHot: true }
+        ];
+
+        const voteData = [
+            { option: '节目A', votes: 45 },
+            { option: '节目B', votes: 32 },
+            { option: '节目C', votes: 58 },
+            { option: '节目D', votes: 25 }
+        ];
+
+        const scoreData = [
+            { rank: 1, name: '节目C - 小品表演', score: 9.5, voters: 142, distribution: [2, 5, 8, 15, 112] },
+            { rank: 2, name: '节目A - 舞蹈表演', score: 9.2, voters: 128, distribution: [3, 6, 10, 18, 91] },
+            { rank: 3, name: '节目B - 歌曲演唱', score: 8.8, voters: 115, distribution: [4, 8, 12, 25, 66] },
+            { rank: 4, name: '节目D - 乐器演奏', score: 8.6, voters: 98, distribution: [5, 7, 15, 28, 43] }
+        ];
+
+        function renderStats() {
+            document.getElementById('totalBarrages').textContent = questions.length;
+            const totalVotes = voteData.reduce((sum, item) => sum + item.votes, 0);
+            document.getElementById('totalVotes').textContent = totalVotes;
+            const totalScores = scoreData.reduce((sum, item) => sum + item.voters, 0);
+            document.getElementById('totalScores').textContent = totalScores;
+            document.getElementById('onlineUsers').textContent = Math.floor(Math.random() * 50) + 150;
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionList');
+            container.innerHTML = questions.map(q => `
+                <div class="question-item">
+                    <div class="question-header">
+                        <span>👤 用户${q.userId.slice(-6)}</span>
+                        <span>${q.time}</span>
+                    </div>
+                    <div class="question-content">
+                        ${q.content}
+                        ${q.isHot ? '<span class="badge badge-hot">热门</span>' : ''}
+                        ${q.isNew ? '<span class="badge badge-new">新</span>' : ''}
+                    </div>
+                    <div class="question-actions">
+                        <button class="btn btn-primary">标记为精选</button>
+                        <button class="btn btn-success">已回答</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderVoteTable() {
+            const tbody = document.querySelector('#voteTable tbody');
+            const total = voteData.reduce((sum, item) => sum + item.votes, 0);
+            tbody.innerHTML = voteData.map(item => {
+                const percent = (item.votes / total * 100).toFixed(1);
+                return `
+                    <tr>
+                        <td>${item.option}</td>
+                        <td><strong>${item.votes}</strong></td>
+                        <td>
+                            ${percent}%
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${percent}%"></div>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderScoreTable() {
+            const tbody = document.querySelector('#scoreTable tbody');
+            tbody.innerHTML = scoreData.map(item => {
+                const maxDist = Math.max(...item.distribution);
+                return `
+                    <tr>
+                        <td><strong>#${item.rank}</strong></td>
+                        <td>${item.name}</td>
+                        <td><strong style="color: #38ef7d; font-size: 18px;">${item.score}</strong></td>
+                        <td>${item.voters}人</td>
+                        <td>
+                            <div style="display: flex; gap: 5px; align-items: flex-end; height: 40px;">
+                                ${item.distribution.map(count => {
+                                    const height = (count / maxDist * 100);
+                                    return `<div style="flex: 1; background: #667eea; height: ${height}%; border-radius: 2px;" title="${count}人"></div>`;
+                                }).join('')}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        renderStats();
+        renderQuestions();
+        renderVoteTable();
+        renderScoreTable();
+
+        setInterval(() => {
+            renderStats();
+        }, 3000);
+    </script>
+</body>
+</html>
